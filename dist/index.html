@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Фотогалерея</title>
+  <script type="module" crossorigin src="/mesto-ad1/assets/index-Cqdm79XC.js"></script>
+  <link rel="stylesheet" crossorigin href="/mesto-ad1/assets/index-DPWp320d.css">
+</head>
+<body class="root">
+  <div class="wrapper">
+    <!-- Шапка сайта -->
+    <header class="header">
+      <img src="/mesto-ad1/assets/logo-qHdZwsuR.svg" class="header__logo" alt="Логотип">
+    </header>
+
+    <main>
+      <!-- Блок профиля -->
+      <section class="profile">
+        <div class="profile__photo-container">
+          <img src="/mesto-ad1/assets/profile__avatar-Dn3SFhrD.jpg" class="profile__photo" alt="Фото профиля">
+          <button type="button" class="profile__photo-edit" aria-label="Изменить фото"></button>
+        </div>
+        <div class="profile__details">
+          <h1 class="profile__title">Жак-Ив Кусто</h1>
+          <button type="button" class="profile__edit-btn" aria-label="Редактировать"></button>
+          <p class="profile__subtitle">Исследователь океана</p>
+        </div>
+        <button type="button" class="profile__add-btn" aria-label="Добавить"></button>
+      </section>
+
+      <!-- Галерея фотографий -->
+      <section class="gallery">
+      </section>
+    </main>
+
+    <!-- Подвал -->
+    <footer class="footer">
+      <p class="footer__text">© 2026 Фотогалерея</p>
+    </footer>
+  </div>
+
+  <!-- Попап редактирования профиля -->
+  <div id="edit-profile-popup" class="popup">
+    <div class="popup__content">
+      <button type="button" class="popup__close-btn" aria-label="Закрыть"></button>
+      <h3 class="popup__title">Редактировать профиль</h3>
+      <form class="popup__form" name="edit-profile" novalidate>
+        <label class="popup__field-wrapper">
+          <input
+            id="user-name"
+            type="text"
+            class="popup__field popup__field_content_name"
+            name="name"
+            required
+            placeholder="Имя"
+            minlength="2"
+            maxlength="40"
+            pattern="^[A-Za-zА-Яа-яЁё\s\-]+$"
+            data-error-message="Разрешены только латинские, кириллические буквы, знаки дефиса и пробелы"
+          >
+          <span class="popup__error" id="user-name-error"></span>
+        </label>
+        <label class="popup__field-wrapper">
+          <input
+            id="user-description"
+            type="text"
+            class="popup__field popup__field_content_job"
+            name="job"
+            required
+            placeholder="О себе"
+            minlength="2"
+            maxlength="200"
+          >
+          <span class="popup__error" id="user-description-error"></span>
+        </label>
+        <button type="submit" class="popup__save-btn popup__save-btn_inactive" disabled>Сохранить</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Попап добавления фото -->
+  <div id="add-photo-popup" class="popup">
+    <div class="popup__content">
+      <button type="button" class="popup__close-btn" aria-label="Закрыть"></button>
+      <h3 class="popup__title">Новое место</h3>
+      <form class="popup__form" name="add-photo" novalidate>
+        <label class="popup__field-wrapper">
+          <input
+            id="place-name"
+            type="text"
+            class="popup__field popup__field_content_title"
+            name="title"
+            required
+            placeholder="Название"
+            minlength="2"
+            maxlength="30"
+            pattern="^[A-Za-zА-Яа-яЁё\s\-]+$"
+            data-error-message="Разрешены только латинские, кириллические буквы, знаки дефиса и пробелы"
+          >
+          <span class="popup__error" id="place-name-error"></span>
+        </label>
+        <label class="popup__field-wrapper">
+          <input
+            id="place-link"
+            type="url"
+            class="popup__field popup__field_content_link"
+            name="link"
+            required
+            placeholder="Ссылка на изображение"
+          >
+          <span class="popup__error" id="place-link-error"></span>
+        </label>
+        <button type="submit" class="popup__save-btn popup__save-btn_inactive" disabled>Создать</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Попап смены аватара -->
+  <div id="edit-avatar-popup" class="popup">
+    <div class="popup__content">
+      <button type="button" class="popup__close-btn" aria-label="Закрыть"></button>
+      <h3 class="popup__title">Обновить аватар</h3>
+      <form class="popup__form" name="edit-avatar" novalidate>
+        <label class="popup__field-wrapper">
+          <input
+            id="user-avatar"
+            type="url"
+            class="popup__field popup__field_content_avatar"
+            name="avatar"
+            required
+            placeholder="Ссылка на изображение"
+          >
+          <span class="popup__error" id="user-avatar-error"></span>
+        </label>
+        <button type="submit" class="popup__save-btn popup__save-btn_inactive" disabled>Сохранить</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Попап просмотра фото -->
+  <div id="view-photo-popup" class="popup popup_type_photo">
+    <div class="popup__photo-content">
+      <button type="button" class="popup__close-btn" aria-label="Закрыть"></button>
+      <img src="#" class="popup__photo" alt="">
+      <p class="popup__caption"></p>
+    </div>
+  </div>
+
+  <!-- Шаблон карточки -->
+  <template id="photo-card-template">
+    <article class="gallery__card">
+      <button type="button" class="gallery__remove-btn" aria-label="Удалить"></button>
+      <img src="#" class="gallery__photo" alt="">
+      <div class="gallery__info">
+        <h2 class="gallery__title"></h2>
+        <div class="gallery__like-container">
+          <button type="button" class="gallery__like-btn" aria-label="Нравится"></button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+</body>
+</html>
